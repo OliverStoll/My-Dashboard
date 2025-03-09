@@ -40,3 +40,11 @@
 .read-the-docs {
   color: #888;
 }
+
+.progress-bar-wrapper {
+  display: flex;        /* Enables flexbox */
+  justify-content: center; /* Centers elements horizontally */
+  align-items: center;  /* Centers elements vertically */
+  gap: 80px;            /* Adds spacing between elements */
+  height: 100vh;        /* Full viewport height */
+}

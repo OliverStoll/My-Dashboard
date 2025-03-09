@@ -10,8 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "d3": "^7.9.0",
+    "dotenv": "^16.4.7",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-circular-progressbar": "^2.2.0",
+    "react-dom": "^19.0.0",
+    "react-suspense-fetch": "^0.6.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.21.0",
