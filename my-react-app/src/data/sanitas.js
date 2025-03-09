@@ -1,4 +1,4 @@
-import { getCurrentDateString, getFirebaseEndpoint} from "./utils.js";
+import { getFirebaseEndpoint} from "./utils.js";
 
 
 async function getSanitasWeight() {

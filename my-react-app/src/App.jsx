@@ -4,10 +4,12 @@ import { use } from 'react';
 import DynamicCircularProgressBar from './CircularProgressBar.jsx';
 import {getBudgetBakersBalance} from "./data/budgetbakers.js";
 import {getSanitasWeight} from "./data/sanitas.js";
+import {getMoods} from "./data/diaro.js";
 
 
 const balancePromise = getBudgetBakersBalance();
 const weightPromise = getSanitasWeight();
+const moodPromise = getMoods()
 
 function BudgetBalance() {
     const max_balance = 300;
@@ -29,12 +31,18 @@ function Weight() {
     return <DynamicCircularProgressBar percentage={body_fat_percent} text={output_str} />;
 }
 
+function Moods() {
+    const minMood = -1;
+    const maxMood = 1;
+    const averageMood = use(moodPromise);  // Automatically suspends until resolved
+    const mood_percentage = (averageMood - minMood) / (maxMood - minMood) * 100;
+    const output_str = averageMood.toFixed(2);
+    return <DynamicCircularProgressBar percentage={mood_percentage} text={output_str} />;
+}
+
 const App = () => {
     // get data from the API
-    const balance = getBudgetBakersBalance();
-
     return (
-
         <React.Suspense fallback={<p>Loading...</p>}>
             <div className="progress-bar-wrapper">
                 <div className="progress-bar-container">
@@ -44,6 +52,10 @@ const App = () => {
                 <div className="progress-bar-container">
                     <h2>Gewicht</h2>
                     <Weight />
+                </div>
+                <div className="progress-bar-container">
+                    <h2>Stimmung</h2>
+                    <Moods />
                 </div>
             </div>
         </React.Suspense>
