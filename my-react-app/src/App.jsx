@@ -5,7 +5,7 @@ import DynamicCircularProgressBar from './CircularProgressBar.jsx';
 import {getBudgetBakersBalance} from "./data/finances.js";
 import {getSanitasWeight} from "./data/weight.js";
 import {getMoods} from "./data/diary.js";
-import {getHabits, getHabitEntries} from "./data/habits.js";
+import {getHabits, getHabitEntriesStat} from "./data/habits.js";
 import bgImage from './assets/background.jpg'
 
 
@@ -13,8 +13,8 @@ import bgImage from './assets/background.jpg'
 const balancePromise = getBudgetBakersBalance();
 const weightPromise = getSanitasWeight();
 const moodPromise = getMoods()
-const habitsPromise = getHabits();
-const habitEntriesPromise = getHabitEntries();
+const habitsPromise = getHabits(false);
+const habitStatsPromise = getHabitEntriesStat(30);
 
 function BudgetBalance() {
     const max_balance = 300;
@@ -46,17 +46,21 @@ function Moods() {
 }
 
 function Habits() {
-    const habits = use(habitsPromise);
-    const habit_entries = use(habitEntriesPromise)
-    console.log("HABITS", habits);
-    console.log("ENTRIES", habit_entries);
-    return <div>Test</div>;
+    const habit_stats= use(habitStatsPromise)
+    return <DynamicCircularProgressBar percentage={habit_stats} text={habit_stats} />;
+}
+
+
+function Fallback() {
+    return (
+        <p>Loading...</p>
+    )
 }
 
 const App = () => {
     // get data from the API
     return (
-        <React.Suspense fallback={<p>Loading...</p>}>
+        <React.Suspense fallback={Fallback()}>
             <div className="background" ></div>
             <div className="progress-bar-wrapper">
                 <div className="progress-bar-container">

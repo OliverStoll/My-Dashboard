@@ -8,9 +8,24 @@ function getCurrentDateString(days_offset=0) {
     return `${year}-${month}-${day}`;
 }
 
-async function getFirebaseEndpoint(data_ref) {
+async function getFirebaseEndpoint({data_ref, order_by, limit_to_last, limit_to_first}) {
     const dbUrl = import.meta.env.VITE_FIREBASE_REALTIME_DB_URL;
-    const endpoint = `${dbUrl}/${data_ref}.json`;
+    let endpoint = `${dbUrl}/${data_ref}.json`;
+    let query_params = "";
+    if (!order_by && (limit_to_last || limit_to_first)) {
+        throw new Error("Cannot use limit_to_last, limit_to_first, or select without order_by");
+    }
+    if (order_by) {
+        query_params += `?orderBy=${order_by}`;
+    }
+    if (limit_to_last) {
+        query_params += `&limitToLast=${limit_to_last}`;
+    } else if (limit_to_first) {
+        query_params += `&limitToFirst=${limit_to_first}`;
+    }
+    endpoint += query_params;
+    console.log(`FIREBASE REQUEST: ${endpoint}`);
+
     try {
         const response = await fetch(endpoint);
         if (!response.ok) {
