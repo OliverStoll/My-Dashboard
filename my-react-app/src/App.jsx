@@ -2,14 +2,19 @@ import './App.css';
 import React from 'react';
 import { use } from 'react';
 import DynamicCircularProgressBar from './CircularProgressBar.jsx';
-import {getBudgetBakersBalance} from "./data/budgetbakers.js";
-import {getSanitasWeight} from "./data/sanitas.js";
-import {getMoods} from "./data/diaro.js";
+import {getBudgetBakersBalance} from "./data/finances.js";
+import {getSanitasWeight} from "./data/weight.js";
+import {getMoods} from "./data/diary.js";
+import {getHabits, getHabitEntries} from "./data/habits.js";
+import bgImage from './assets/background.jpg'
+
 
 
 const balancePromise = getBudgetBakersBalance();
 const weightPromise = getSanitasWeight();
 const moodPromise = getMoods()
+const habitsPromise = getHabits();
+const habitEntriesPromise = getHabitEntries();
 
 function BudgetBalance() {
     const max_balance = 300;
@@ -40,11 +45,24 @@ function Moods() {
     return <DynamicCircularProgressBar percentage={mood_percentage} text={output_str} />;
 }
 
+function Habits() {
+    const habits = use(habitsPromise);
+    const habit_entries = use(habitEntriesPromise)
+    console.log("HABITS", habits);
+    console.log("ENTRIES", habit_entries);
+    return <div>Test</div>;
+}
+
 const App = () => {
     // get data from the API
     return (
         <React.Suspense fallback={<p>Loading...</p>}>
+            <div className="background" ></div>
             <div className="progress-bar-wrapper">
+                <div className="progress-bar-container">
+                    <h2>Gewohnheiten</h2>
+                    <Habits />
+                </div>
                 <div className="progress-bar-container">
                     <h2>Konto</h2>
                     <BudgetBalance />

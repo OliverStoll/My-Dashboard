@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Custom New Tab",
+  "name": "My-Dashboard",
   "version": "1.0",
-  "description": "Replaces the new tab page with a custom React app.",
+  "description": "Displayes a custom dashboard with stats to my live",
   "chrome_url_overrides": {
     "newtab": "dist/index.html"
   },
