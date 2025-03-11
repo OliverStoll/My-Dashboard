@@ -38,7 +38,7 @@ function Weight() {
 
 function Moods() {
     const minMood = -1;
-    const maxMood = 1;
+    const maxMood = 0.5;
     const averageMood = use(moodPromise);  // Automatically suspends until resolved
     const mood_percentage = (averageMood - minMood) / (maxMood - minMood) * 100;
     const output_str = averageMood.toFixed(2);
@@ -47,7 +47,10 @@ function Moods() {
 
 function Habits() {
     const habit_stats= use(habitStatsPromise)
-    return <DynamicCircularProgressBar percentage={habit_stats} text={habit_stats} />;
+    const minHabit = 0;
+    const maxHabit = 1;
+    const habit_percentage = (habit_stats - minHabit) / (maxHabit - minHabit) * 100;
+    return <DynamicCircularProgressBar percentage={habit_percentage} text={habit_stats} />;
 }
 
 
