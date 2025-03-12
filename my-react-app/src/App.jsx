@@ -13,7 +13,7 @@ import bgImage from './assets/background.jpg'
 const balancePromise = getBudgetBakersBalance();
 const weightPromise = getSanitasWeight();
 const moodPromise = getMoods()
-const habitNames = ["Kardio", "Meditieren", "Tagebuch", "Training"]
+const habitNames = ["Kardio", "Meditieren", "Tagebuch", "Training", ]
 const habitStatsPromise = getHabitEntriesStat(14, habitNames);
 
 function BudgetBalance() {
@@ -76,6 +76,12 @@ const App = () => {
             <div className="background" ></div>
             <React.Suspense fallback={Fallback()}>
                 <div className="progress-bar-wrapper">
+                    <div className="progress-bar-container">
+                        <h2>Arbeitszeit</h2>
+                    </div>
+                    <div className="progress-bar-container">
+                        <h2>Tasks</h2>
+                    </div>
                     <div className="progress-bar-container">
                         <h2>Habits</h2>
                         <Habits />
