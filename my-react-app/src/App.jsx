@@ -21,7 +21,9 @@ function BudgetBalance() {
     const balance = use(balancePromise);  // Automatically suspends until resolved
     console.log(balance);
     const balance_percentage = (balance / max_balance) * 100;
-    return <DynamicCircularProgressBar percentage={balance_percentage} text={`${balance} €`} />;
+    let balance_rounded = Math.round(balance / 10) * 10;
+    const output_str = `${balance_rounded} €`;
+    return <DynamicCircularProgressBar percentage={balance_percentage} text={output_str} />;
 }
 
 function Weight() {
@@ -67,7 +69,7 @@ const App = () => {
             <div className="background" ></div>
             <div className="progress-bar-wrapper">
                 <div className="progress-bar-container">
-                    <h2>Gewohnheiten</h2>
+                    <h2>Habits</h2>
                     <Habits />
                 </div>
                 <div className="progress-bar-container">
