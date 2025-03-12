@@ -17,10 +17,13 @@ const DynamicCircularProgressBar = ({percentage, text }) => {
             <CircularProgressbar
                 value={percentage}
                 text={`${text}`}
+                strokeWidth={9.49}
                 styles={buildStyles({
                     pathColor: strokeColor,
                     textColor: strokeColor,
                     trailColor: '#d6d6d6',
+                    strokeLinecap: "butt",
+                    shapeRendering: "geometricPrecision", // Enables anti-aliasing
                 })}
             />
         </div>

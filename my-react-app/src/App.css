@@ -15,7 +15,7 @@
   background: url('./assets/background.jpg') no-repeat center center fixed;
   background-size: cover;
   z-index: -1; /* Ensure background stays behind other elements */
-  opacity: 0.18; /* Make background slightly transparent */
+  opacity: 0.20; /* Make background slightly transparent */
 }
 
 
@@ -61,4 +61,14 @@
   align-items: center;  /* Centers elements vertically */
   gap: 80px;            /* Adds spacing between elements */
   height: 100vh;        /* Full viewport height */
+}
+
+
+svg.CircularProgressbar {
+  will-change: transform;
+  filter: blur(0px);
+}
+
+.circular-progressbar path {
+  vector-effect: non-scaling-stroke;
 }

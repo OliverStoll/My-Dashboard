@@ -5,8 +5,7 @@ import DynamicCircularProgressBar from './CircularProgressBar.jsx';
 import {getBudgetBakersBalance} from "./data/finances.js";
 import {getSanitasWeight} from "./data/weight.js";
 import {getMoods} from "./data/diary.js";
-import {getHabits, getHabitEntriesStat} from "./data/habits.js";
-import bgImage from './assets/background.jpg'
+import {getHabitEntriesStat} from "./data/habits.js";
 
 
 
@@ -77,7 +76,7 @@ const App = () => {
             <React.Suspense fallback={Fallback()}>
                 <div className="progress-bar-wrapper">
                     <div className="progress-bar-container">
-                        <h2>Arbeitszeit</h2>
+                        <h2>Schlaf</h2>
                     </div>
                     <div className="progress-bar-container">
                         <h2>Tasks</h2>
