@@ -25,26 +25,32 @@ function getHabitsNamesToIdMap(habits) {
     return habit_names_to_id;
 }
 
-async function getHabitEntries(days_offset=30, habit_names=null) {
-    const habits = await getHabits(true);
+async function getHabitEntries(habits, days_offset=14, habit_names=null) {
+    const data_ref = `DATA/Habits/Ticktick/Eintr%C3%A4ge`;
+    const entries_str = getFirebaseEndpoint({
+        data_ref: data_ref,
+        order_by: "%22$key%22",
+        limit_to_last: days_offset
+    });
     console.log("HABITS", habits);
-    if (!habit_names) {
-        habit_names = [];
-        for (const [habit_id, habit_data] of Object.entries(habits)) {
-            habit_names.push(habit_data["name"]);
-        }
-    }
+
     console.log("HABIT_NAMES", habit_names);
 
     let all_entries = {};
+    let entries_promises = {}
     for (const habit_name of habit_names) {
         const data_ref = `DATA/Habits/Ticktick/Eintr%C3%A4ge/${habit_name}`;
-        const entries_str = await getFirebaseEndpoint({
+        const entries_str = getFirebaseEndpoint({
             data_ref: data_ref,
             order_by: "%22$key%22",
             limit_to_last: days_offset
         });
-        all_entries[habit_name] = JSON.parse(entries_str);
+        entries_promises[habit_name] = entries_str;
+    }
+    for (const [habit_name, entries_promise] of Object.entries(entries_promises)) {
+        const entries_str = await entries_promise;
+        const entries_dict = JSON.parse(entries_str);
+        all_entries[habit_name] = entries_dict;
     }
 
     const current_date = getCurrentDateString(days_offset);
@@ -73,11 +79,32 @@ function getHabitGoalDaysPerWeek(habit_entry) {
     return days.length;
 }
 
+function getHabitNames(habits) {
+    let habit_names = [];
+    for (const [habit_id, habit_data] of Object.entries(habits)) {
+        habit_names.push(habit_data["name"]);
+    }
+    return habit_names;
+}
 
-async function getHabitEntriesStat(days_offset=30, habit_names=null) {
-    const habits = await getHabits(true);
+
+async function getHabitEntriesStat(days_offset=14, habit_names=null) {
+    const habitsPromise = getHabits(true);
+    let habits = null;
+    // only fetch habits to get habit_names if necessary
+    if (!habit_names) {
+        habits = await habitsPromise;
+        habit_names = getHabitNames(habits);
+    }
+    const habitEntriesPromise = getHabitEntries(habits, days_offset, habit_names);
+    // retrieve habit entries and habits in parallel
+    if (!habits) {
+        habits = await habitsPromise;
+    }
+    const habit_entries = await habitEntriesPromise;
+
+
     const habit_names_to_id = getHabitsNamesToIdMap(habits);
-    const habit_entries = await getHabitEntries(days_offset, habit_names);
     let total_avg = [];
     for (const habit_name in habit_entries) {
         const habit_data = habit_entries[habit_name];

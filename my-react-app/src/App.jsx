@@ -13,8 +13,8 @@ import bgImage from './assets/background.jpg'
 const balancePromise = getBudgetBakersBalance();
 const weightPromise = getSanitasWeight();
 const moodPromise = getMoods()
-const habitsPromise = getHabits(false);
-const habitStatsPromise = getHabitEntriesStat(30);
+const habitNames = ["Kardio", "Meditieren", "Tagebuch", "Training"]
+const habitStatsPromise = getHabitEntriesStat(14, habitNames);
 
 function BudgetBalance() {
     const max_balance = 300;
@@ -27,15 +27,12 @@ function BudgetBalance() {
 }
 
 function Weight() {
-    const min_bodyfat = 15;
-    const max_bodyfat = 28;
-    const weight_entry = use(weightPromise);  // Automatically suspends until resolved
-    console.log(weight_entry);
-    const weight = parseFloat(weight_entry["weight"]);
-    const body_fat = parseFloat(weight_entry["fat"]);
-    const body_fat_percent = (body_fat - min_bodyfat) / (max_bodyfat - min_bodyfat) * 100;
-    const output_str = `${weight} kg`;
-    return <DynamicCircularProgressBar percentage={body_fat_percent} text={output_str} />;
+    const max_trend = 0.5;
+    const min_trend = -0.5;
+    const weight_trend = use(weightPromise);  // Automatically suspends until resolved
+    const output_str = weight_trend > 0 ? `+${weight_trend} kg` : `${weight_trend} kg`;
+    const weight_percentage = 100 - ((weight_trend - min_trend) / (max_trend - min_trend) * 100);
+    return <DynamicCircularProgressBar percentage={weight_percentage} text={output_str} />;
 }
 
 function Moods() {
@@ -43,8 +40,19 @@ function Moods() {
     const maxMood = 0.5;
     const averageMood = use(moodPromise);  // Automatically suspends until resolved
     const mood_percentage = (averageMood - minMood) / (maxMood - minMood) * 100;
-    const output_str = averageMood.toFixed(2);
-    return <DynamicCircularProgressBar percentage={mood_percentage} text={output_str} />;
+    let mood_text = "";
+    if (averageMood >= 0.6) {
+        mood_text = "Sehr Gut";
+    } else if (averageMood >= 0.3) {
+        mood_text = "Gut";
+    } else if (averageMood >= -0.3) {
+        mood_text = "Neutral";
+    } else if (averageMood >= -1) {
+        mood_text = "Geht so";
+    } else {
+        mood_text = "Schlecht";
+    }
+    return <DynamicCircularProgressBar percentage={mood_percentage} text={mood_text} />;
 }
 
 function Habits() {
@@ -52,40 +60,41 @@ function Habits() {
     const minHabit = 0;
     const maxHabit = 1;
     const habit_percentage = (habit_stats - minHabit) / (maxHabit - minHabit) * 100;
-    return <DynamicCircularProgressBar percentage={habit_percentage} text={habit_stats} />;
+    return <DynamicCircularProgressBar percentage={habit_percentage} text={habit_percentage + "%"} />;
 }
 
 
 function Fallback() {
     return (
-        <p>Loading...</p>
+        <p>...</p>
     )
 }
 
 const App = () => {
-    // get data from the API
     return (
-        <React.Suspense fallback={Fallback()}>
+        <div className="App-Wrapper">
             <div className="background" ></div>
-            <div className="progress-bar-wrapper">
-                <div className="progress-bar-container">
-                    <h2>Habits</h2>
-                    <Habits />
+            <React.Suspense fallback={Fallback()}>
+                <div className="progress-bar-wrapper">
+                    <div className="progress-bar-container">
+                        <h2>Habits</h2>
+                        <Habits />
+                    </div>
+                    <div className="progress-bar-container">
+                        <h2>Konto</h2>
+                        <BudgetBalance />
+                    </div>
+                    <div className="progress-bar-container">
+                        <h2>Gewicht</h2>
+                        <Weight />
+                    </div>
+                    <div className="progress-bar-container">
+                        <h2>Stimmung</h2>
+                        <Moods />
+                    </div>
                 </div>
-                <div className="progress-bar-container">
-                    <h2>Konto</h2>
-                    <BudgetBalance />
-                </div>
-                <div className="progress-bar-container">
-                    <h2>Gewicht</h2>
-                    <Weight />
-                </div>
-                <div className="progress-bar-container">
-                    <h2>Stimmung</h2>
-                    <Moods />
-                </div>
-            </div>
-        </React.Suspense>
+            </React.Suspense>
+        </div>
     );
 };
 
