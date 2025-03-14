@@ -1,16 +1,6 @@
-import { getCurrentDateString, getFirebaseEndpoint} from "./utils.js";
+import { getDatesRange, getCurrentDateString, getFirebaseEndpoint} from "./utils.js";
 import * as ss from 'simple-statistics';
 
-
-function getDatesRange(start_days_offset, days_offset) {
-    /** Get a range of dates starting *most recent* from start_days_offset days ago, with a total of days_offset days **/
-    const dates = [];
-    for (let i = start_days_offset; i < days_offset+start_days_offset; i++) {
-        const dateString = getCurrentDateString(i);
-        dates.push(dateString);
-    }
-    return dates;
-}
 
 
 function calculateWeightedAverage(weight_entries, days_average, days_comparison, ignore_null=true) {
@@ -58,8 +48,6 @@ async function getSanitasWeight(days_average=7, days_comparison=7) {
     const { m: slope } = ss.linearRegression(weighted_avgs_paired);
     const weekly_trend = Number((slope * 7).toFixed(1));
     console.log("Weekly Weight trend:", weekly_trend);
-
-
 
     // sort the dictionary by date, highest date first
     const weight_dates = Object.keys(weight_dict).sort().reverse();

@@ -6,7 +6,7 @@ import {getBudgetBakersBalance} from "./data/finances.js";
 import {getSanitasWeight} from "./data/weight.js";
 import {getMoods} from "./data/diary.js";
 import {getHabitEntriesStat} from "./data/habits.js";
-
+import {getTaskStats} from "./data/taskStats.js";
 
 
 const balancePromise = getBudgetBakersBalance();
@@ -14,6 +14,7 @@ const weightPromise = getSanitasWeight();
 const moodPromise = getMoods()
 const habitNames = ["Kardio", "Meditieren", "Tagebuch", "Training", ]
 const habitStatsPromise = getHabitEntriesStat(14, habitNames);
+const taskStatsPromise = getTaskStats(7);
 
 function BudgetBalance() {
     const max_balance = 300;
@@ -59,7 +60,17 @@ function Habits() {
     const minHabit = 0;
     const maxHabit = 1;
     const habit_percentage = (habit_stats - minHabit) / (maxHabit - minHabit) * 100;
-    return <DynamicCircularProgressBar percentage={habit_percentage} text={habit_percentage + "%"} />;
+    const habit_text = habit_percentage.toFixed(0) + "%";
+    return <DynamicCircularProgressBar percentage={habit_percentage} text={habit_text} />;
+}
+
+
+function TaskStats() {
+    const averageCount = use(taskStatsPromise);
+    const maxCount = 7;
+    const task_percentage = 100 - (averageCount / maxCount) * 100;
+    const task_text = `${averageCount.toFixed(0)}`;
+    return <DynamicCircularProgressBar percentage={task_percentage} text={task_text} />;
 }
 
 
@@ -76,10 +87,8 @@ const App = () => {
             <React.Suspense fallback={Fallback()}>
                 <div className="progress-bar-wrapper">
                     <div className="progress-bar-container">
-                        <h2>Schlaf</h2>
-                    </div>
-                    <div className="progress-bar-container">
-                        <h2>Tasks</h2>
+                        <h2>To-Do's</h2>
+                        <TaskStats />
                     </div>
                     <div className="progress-bar-container">
                         <h2>Habits</h2>
@@ -92,10 +101,6 @@ const App = () => {
                     <div className="progress-bar-container">
                         <h2>Gewicht</h2>
                         <Weight />
-                    </div>
-                    <div className="progress-bar-container">
-                        <h2>Stimmung</h2>
-                        <Moods />
                     </div>
                 </div>
             </React.Suspense>

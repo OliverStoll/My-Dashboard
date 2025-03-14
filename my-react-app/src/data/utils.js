@@ -39,4 +39,15 @@ async function getFirebaseEndpoint({data_ref, order_by, limit_to_last, limit_to_
 }
 
 
-export { getCurrentDateString, getFirebaseEndpoint };
+function getDatesRange(start_days_offset, days_offset) {
+    /** Get a range of dates starting *most recent* from start_days_offset days ago, with a total of days_offset days **/
+    const dates = [];
+    for (let i = start_days_offset; i < days_offset+start_days_offset; i++) {
+        const dateString = getCurrentDateString(i);
+        dates.push(dateString);
+    }
+    return dates;
+}
+
+
+export { getCurrentDateString, getDatesRange, getFirebaseEndpoint };
