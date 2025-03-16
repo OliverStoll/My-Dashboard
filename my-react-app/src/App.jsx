@@ -23,7 +23,7 @@ function BudgetBalance() {
     const balance_percentage = (balance / max_balance) * 100;
     let balance_rounded = Math.round(balance / 10) * 10;
     const output_str = `${balance_rounded} €`;
-    return <DynamicCircularProgressBar percentage={balance_percentage} text={output_str} />;
+    return [output_str, balance_percentage];
 }
 
 function Weight() {
@@ -32,7 +32,7 @@ function Weight() {
     const weight_trend = use(weightPromise);  // Automatically suspends until resolved
     const output_str = weight_trend > 0 ? `+${weight_trend} kg` : `${weight_trend} kg`;
     const weight_percentage = 100 - ((weight_trend - min_trend) / (max_trend - min_trend) * 100);
-    return <DynamicCircularProgressBar percentage={weight_percentage} text={output_str} />;
+    return [output_str, weight_percentage];
 }
 
 function Moods() {
@@ -52,7 +52,7 @@ function Moods() {
     } else {
         mood_text = "Schlecht";
     }
-    return <DynamicCircularProgressBar percentage={mood_percentage} text={mood_text} />;
+    return [mood_text, mood_percentage];
 }
 
 function Habits() {
@@ -61,7 +61,7 @@ function Habits() {
     const maxHabit = 1;
     const habit_percentage = (habit_stats - minHabit) / (maxHabit - minHabit) * 100;
     const habit_text = habit_percentage.toFixed(0) + "%";
-    return <DynamicCircularProgressBar percentage={habit_percentage} text={habit_text} />;
+    return [habit_text, habit_percentage];
 }
 
 
@@ -70,39 +70,50 @@ function TaskStats() {
     const maxCount = 7;
     const task_percentage = 100 - (averageCount / maxCount) * 100;
     const task_text = `${averageCount.toFixed(0)}`;
-    return <DynamicCircularProgressBar percentage={task_percentage} text={task_text} />;
+    return [task_text, task_percentage];
 }
 
 
-function Fallback() {
+
+function AllCircularProgressBars() {
+    const [budgetText, budgetPercentage] = BudgetBalance();
+    const [weightText, weightPercentage] = Weight();
+    const [habitText, habitPercentage] = Habits();
+    const [taskText, taskPercentage] = TaskStats();
+    const avgPercentage = (budgetPercentage + weightPercentage + habitPercentage + taskPercentage) / 4;
+    const opacityVal = (1 - (avgPercentage / 100)).toFixed(2);
+
     return (
-        <p>...</p>
-    )
+        <div style={{opacity: opacityVal}} className="progress-bar-wrapper">
+            <div className="progress-bar-container">
+                <h2>To-Do's</h2>
+                <DynamicCircularProgressBar percentage={taskPercentage} text={taskText} />
+            </div>
+            <div className="progress-bar-container">
+                <h2>Habits</h2>
+                <DynamicCircularProgressBar percentage={habitPercentage} text={habitText} />
+            </div>
+            <div className="progress-bar-container">
+                <h2>Konto</h2>
+                <DynamicCircularProgressBar percentage={budgetPercentage} text={budgetText} />
+            </div>
+            <div className="progress-bar-container">
+                <h2>Gewicht</h2>
+                <DynamicCircularProgressBar percentage={weightPercentage} text={weightText} />
+            </div>
+        </div>
+    );
 }
+
+
+
 
 const App = () => {
     return (
         <div className="App-Wrapper">
             <div className="background" ></div>
-            <React.Suspense fallback={Fallback()}>
-                <div className="progress-bar-wrapper">
-                    <div className="progress-bar-container">
-                        <h2>To-Do's</h2>
-                        <TaskStats />
-                    </div>
-                    <div className="progress-bar-container">
-                        <h2>Habits</h2>
-                        <Habits />
-                    </div>
-                    <div className="progress-bar-container">
-                        <h2>Konto</h2>
-                        <BudgetBalance />
-                    </div>
-                    <div className="progress-bar-container">
-                        <h2>Gewicht</h2>
-                        <Weight />
-                    </div>
-                </div>
+            <React.Suspense>
+                <AllCircularProgressBars />
             </React.Suspense>
         </div>
     );
