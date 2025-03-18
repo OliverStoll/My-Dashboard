@@ -67,7 +67,7 @@ function Habits() {
 
 function TaskStats() {
     const averageCount = use(taskStatsPromise);
-    const maxCount = 7;
+    const maxCount = 8;
     const task_percentage = 100 - (averageCount / maxCount) * 100;
     const task_text = `${averageCount.toFixed(0)}`;
     return [task_text, task_percentage];
