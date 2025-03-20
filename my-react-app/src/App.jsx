@@ -20,9 +20,10 @@ function BudgetBalance() {
     const max_balance = 300;
     const balance = use(balancePromise);  // Automatically suspends until resolved
     console.log(balance);
-    const balance_percentage = (balance / max_balance) * 100;
     let balance_rounded = Math.round(balance / 10) * 10;
     const output_str = `${balance_rounded} €`;
+    let balance_percentage = (balance / max_balance) * 100;
+    balance_percentage = Math.min(100, Math.max(0, balance_percentage));
     return [output_str, balance_percentage];
 }
 
@@ -31,7 +32,8 @@ function Weight() {
     const min_trend = -0.5;
     const weight_trend = use(weightPromise);  // Automatically suspends until resolved
     const output_str = weight_trend > 0 ? `+${weight_trend} kg` : `${weight_trend} kg`;
-    const weight_percentage = 100 - ((weight_trend - min_trend) / (max_trend - min_trend) * 100);
+    let weight_percentage = 100 - ((weight_trend - min_trend) / (max_trend - min_trend) * 100);
+    weight_percentage = Math.min(100, Math.max(0, weight_percentage));
     return [output_str, weight_percentage];
 }
 
@@ -59,7 +61,8 @@ function Habits() {
     const habit_stats= use(habitStatsPromise)
     const minHabit = 0;
     const maxHabit = 1;
-    const habit_percentage = (habit_stats - minHabit) / (maxHabit - minHabit) * 100;
+    let habit_percentage = (habit_stats - minHabit) / (maxHabit - minHabit) * 100;
+    habit_percentage = Math.min(100, Math.max(0, habit_percentage));
     const habit_text = habit_percentage.toFixed(0) + "%";
     return [habit_text, habit_percentage];
 }
@@ -68,7 +71,8 @@ function Habits() {
 function TaskStats() {
     const averageCount = use(taskStatsPromise);
     const maxCount = 8;
-    const task_percentage = 100 - (averageCount / maxCount) * 100;
+    let task_percentage = 100 - (averageCount / maxCount) * 100;
+    task_percentage = Math.min(100, Math.max(0, task_percentage));
     const task_text = `${averageCount.toFixed(0)}`;
     return [task_text, task_percentage];
 }
