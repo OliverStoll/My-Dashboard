@@ -4,14 +4,12 @@ import { use } from 'react';
 import DynamicCircularProgressBar from './CircularProgressBar.jsx';
 import {getBudgetBakersBalance} from "./data/finances.js";
 import {getSanitasWeight} from "./data/weight.js";
-import {getMoods} from "./data/diary.js";
 import {getHabitEntriesStat} from "./data/habits.js";
 import {getTaskStats} from "./data/taskStats.js";
 
 
 const balancePromise = getBudgetBakersBalance();
 const weightPromise = getSanitasWeight();
-const moodPromise = getMoods()
 const habitNames = ["Kardio", "Meditieren", "Tagebuch", "Training", ]
 const habitStatsPromise = getHabitEntriesStat(14, habitNames);
 const taskStatsPromise = getTaskStats(7);
@@ -108,8 +106,6 @@ function AllCircularProgressBars() {
         </div>
     );
 }
-
-
 
 
 const App = () => {
