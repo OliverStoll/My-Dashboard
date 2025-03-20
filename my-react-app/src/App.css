@@ -18,6 +18,36 @@
   opacity: 0.20; /* Make background slightly transparent */
 }
 
+h2 {
+  /* Font settings */
+  font-family: 'Open Sans', Arial, sans-serif;
+  font-weight: 500;         /* Bold or semi-bold look */
+  font-size: 1.55rem;        /* Adjust to desired size */
+
+  /* Text styling */
+  /*text-transform: uppercase; /* Makes headings stand out */
+  letter-spacing: 2px;       /* Adds a modern spacing effect */
+  text-align: center;        /* Centers the heading above the chart */
+  color: #fff;            /* Light text color for dark backgrounds */
+
+  /* Spacing */
+  margin-bottom: 0.6em;
+
+  /* Subtle text shadow to increase contrast */
+  text-shadow:
+          0 0 20px rgba(0, 0, 0, 1),
+          0 0 20px rgba(0, 0, 0, 1),
+          0 0 20px rgba(0, 0, 0, 1),
+          0 0 20px rgba(0, 0, 0, 1),
+          0 0 20px rgba(0, 0, 0, 1);
+}
+
+.CircularProgressbar-text {
+  text-shadow:
+          0 0 20px rgba(0, 0, 0, 1);
+}
+
+
 
 .logo {
   height: 6em;
