@@ -4,30 +4,35 @@ import {getCurrentDateString, getFirebaseEndpoint} from "./utils";
 function calculateAverageCount(focusTimes, days_range, day_start=10, day_end=22) {
     const lastIncludedDate = getCurrentDateString(days_range);
     const focusDates = {}
-    let dailyAvgs  = []
     for (const date in focusTimes) {
         if (date >= lastIncludedDate) {
             focusDates[date] = focusTimes[date];
         }
     }
+
+    let dailyAvgs  = []
     for (const focusDay of Object.values(focusDates)) {
         let focusHours = [];
-        let focusMinutes = [];
         for (const [time, focusHour] of Object.entries(focusDay)) {
             if (Number(time) < day_start || Number(time) > day_end) {
                 continue;
             }
+            let focusMinutes = [];
             for (const focusMinute of Object.values(focusHour)) {
                 focusMinutes.push(focusMinute);
             }
-            const focusHoursAvg = focusMinutes.reduce((a, b) => a + b, 0) / focusMinutes.length;
-            focusHours.push(focusHoursAvg);
+            const focusHourAvg = focusMinutes.reduce((a, b) => a + b, 0) / focusMinutes.length;
+            focusHours.push(focusHourAvg);
+        }
+        if (focusHours.length === 0) {
+            continue
         }
         const dailyAvg = focusHours.reduce((a, b) => a + b, 0) / focusHours.length;
         dailyAvgs.push(Number(dailyAvg.toFixed(2)));
     }
     console.log("TASKS - Daily Averages:", dailyAvgs);
-    const totalAvg = dailyAvgs.reduce((a, b) => a + b, 0) / dailyAvgs.length;
+    const dailyAvgSum = dailyAvgs.reduce((a, b) => a + b, 0)
+    const totalAvg = dailyAvgSum / dailyAvgs.length;
     return totalAvg;
 }
 

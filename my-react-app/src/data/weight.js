@@ -13,7 +13,6 @@ function calculateWeightedAverage(weight_entries, days_average, days_comparison,
                 fitting_entries.push(weight_entries[date_str]);
             }
         }
-        console.log(`Fitting entries for day ${currentDayOffset}:`, fitting_entries);
         if (fitting_entries.length === 0) {
             if (!ignore_null) {
                 weighted_averages.push(null);
@@ -42,17 +41,10 @@ async function getSanitasWeight(days_average=7, days_comparison=8) {
             weight_entries[date_str] = weight_entry["weight"];
         }
     }
-    console.log(weight_entries);
     const weighted_averages = calculateWeightedAverage(weight_entries, days_average, days_comparison);
     const weighted_avgs_paired = weighted_averages.map((y, x) => [x, y]);
     const { m: slope } = ss.linearRegression(weighted_avgs_paired);
     const weekly_trend = Number((slope * (days_comparison-1)).toFixed(1));
-    console.log("Weekly Weight trend:", weekly_trend);
-
-    // sort the dictionary by date, highest date first
-    const weight_dates = Object.keys(weight_dict).sort().reverse();
-    const newest_weight_entry = weight_dict[weight_dates[0]];
-    console.log(newest_weight_entry);
     return weekly_trend;
 }
 

@@ -40,7 +40,6 @@ async function getHabitEntries(days_offset=14) {
             }
         }
     }
-    console.log("Mapped Entries:", mappedEntries)
     return mappedEntries
 }
 
@@ -73,7 +72,8 @@ async function getHabitEntriesStat(days_offset=14) {
         const avgCompleted = completedEntries / days_offset
         const goalAvg = goalDaysPerWeek / 7
         const avgCompletedGoal = avgCompleted / goalAvg
-        totalAvg.push(avgCompletedGoal)
+        const roundedAvgCompletedGoal = Number(avgCompletedGoal.toFixed(3))
+        totalAvg.push(roundedAvgCompletedGoal)
     }
 
     let totalAvgCompleted = totalAvg.reduce((a, b) => a + b, 0) / totalAvg.length;

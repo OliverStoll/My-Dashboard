@@ -17,7 +17,6 @@ const taskStatsPromise = getTaskStats(7);
 function BudgetBalance() {
     const max_balance = 300;
     const balance = use(balancePromise);  // Automatically suspends until resolved
-    console.log(balance);
     let balance_rounded = Math.round(balance / 10) * 10;
     const output_str = `${balance_rounded} €`;
     let balance_percentage = (balance / max_balance) * 100;
