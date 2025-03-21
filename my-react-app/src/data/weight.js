@@ -20,14 +20,14 @@ function calculateWeightedAverage(weight_entries, days_average, days_comparison,
             continue;
         }
         const average = fitting_entries.reduce((a, b) => a + b, 0) / fitting_entries.length;
-        const avg_rounded = Number(average.toFixed(1));
+        const avg_rounded = Number(average.toFixed(2));
         weighted_averages.push(avg_rounded);
     }
     return weighted_averages.reverse();
 }
 
 
-async function getSanitasWeight(days_average=7, days_comparison=8) {
+async function getSanitasWeight(days_average=7, days_comparison=10) {
     const data_ref = `DATA/Gewichtsdaten/Sanitas`;
     const total_days = days_average + days_comparison;
     const weight_str = await getFirebaseEndpoint({data_ref: data_ref, order_by: "%22$key%22", limit_to_last: total_days});
@@ -43,8 +43,8 @@ async function getSanitasWeight(days_average=7, days_comparison=8) {
     }
     const weighted_averages = calculateWeightedAverage(weight_entries, days_average, days_comparison);
     const weighted_avgs_paired = weighted_averages.map((y, x) => [x, y]);
-    const { m: slope } = ss.linearRegression(weighted_avgs_paired);
-    const weekly_trend = Number((slope * (days_comparison-1)).toFixed(1));
+    const { m: dailyChange } = ss.linearRegression(weighted_avgs_paired);
+    const weekly_trend = Number((dailyChange * 7).toFixed(1));
     return weekly_trend;
 }
 
