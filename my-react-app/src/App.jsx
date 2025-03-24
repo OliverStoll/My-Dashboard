@@ -67,11 +67,13 @@ function Habits() {
 
 function TaskStats() {
     const averageCount = use(taskStatsPromise);
-    const maxCount = 8;
-    let task_percentage = 100 - (averageCount / maxCount) * 100;
-    task_percentage = Math.min(100, Math.max(0, task_percentage));
+    const maxCount = 6;
+    const minCount = 1;
+    let taskPercentage = (averageCount - minCount) / (maxCount - minCount) * 100;
+    taskPercentage = 100 - taskPercentage;
+    taskPercentage = Math.min(100, Math.max(0, taskPercentage));
     const task_text = `${averageCount.toFixed(0)}`;
-    return [task_text, task_percentage];
+    return [task_text, taskPercentage];
 }
 
 
@@ -83,24 +85,28 @@ function AllCircularProgressBars() {
     const [taskText, taskPercentage] = TaskStats();
     const avgPercentage = (budgetPercentage + weightPercentage + habitPercentage + taskPercentage) / 4;
     const opacityVal = (1 - (avgPercentage / 100)).toFixed(2);
+    const backgroundOpacity = (0.5 * avgPercentage / 100).toFixed(2);
 
     return (
-        <div style={{opacity: opacityVal}} className="progress-bar-wrapper">
-            <div className="progress-bar-container">
-                <h2>Habits</h2>
-                <DynamicCircularProgressBar percentage={habitPercentage} text={habitText} />
-            </div>
-            <div className="progress-bar-container">
-                <h2>Gewicht</h2>
-                <DynamicCircularProgressBar percentage={weightPercentage} text={weightText} />
-            </div>
-            <div className="progress-bar-container">
-                <h2>To-Do's</h2>
-                <DynamicCircularProgressBar percentage={taskPercentage} text={taskText} />
-            </div>
-            <div className="progress-bar-container">
-                <h2>Konto</h2>
-                <DynamicCircularProgressBar percentage={budgetPercentage} text={budgetText} />
+        <div className="results-wrapper">
+            <div style={{'--final-opacity': backgroundOpacity}} className='background2 fade-in'></div>
+            <div style={{'--final-opacity': opacityVal}} className="progress-bar-wrapper fade-in">
+                <div className="progress-bar-container">
+                    <h2>Habits</h2>
+                    <DynamicCircularProgressBar percentage={habitPercentage} text={habitText} />
+                </div>
+                <div className="progress-bar-container">
+                    <h2>Gewicht</h2>
+                    <DynamicCircularProgressBar percentage={weightPercentage} text={weightText} />
+                </div>
+                <div className="progress-bar-container">
+                    <h2>To-Do's</h2>
+                    <DynamicCircularProgressBar percentage={taskPercentage} text={taskText} />
+                </div>
+                <div className="progress-bar-container">
+                    <h2>Konto</h2>
+                    <DynamicCircularProgressBar percentage={budgetPercentage} text={budgetText} />
+                </div>
             </div>
         </div>
     );
