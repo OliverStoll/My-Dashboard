@@ -62,14 +62,24 @@ async function getHabitEntriesStat(days_offset=14) {
     for (const [habitId, habitEntries] of Object.entries(allHabitEntries)) {
         const habitMetadata = AllHabitsMetadata[habitId];
         const goalDaysPerWeek = getHabitGoalDaysPerWeek(habitMetadata);
+        const todayDate = getCurrentDateString(0);
+        let todayIsCompleted = false;
 
         let completedEntries = 0
-        for (const habitEntry of Object.values(habitEntries)) {
+        for (const [date, habitEntry] of Object.entries(habitEntries)) {
+            if (date === todayDate) {
+                todayIsCompleted = true;
+            }
             if (habitEntry.status === 2) {
                 completedEntries += 1;
             }
         }
-        const avgCompleted = completedEntries / days_offset
+        let numDaysToConsider = days_offset;
+        if (!todayIsCompleted) {
+            numDaysToConsider -= 1;
+        }
+
+        const avgCompleted = completedEntries / numDaysToConsider
         const goalAvg = goalDaysPerWeek / 7
         const avgCompletedGoal = avgCompleted / goalAvg
         const roundedAvgCompletedGoal = Number(avgCompletedGoal.toFixed(3))
