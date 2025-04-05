@@ -67,8 +67,8 @@ function Habits() {
 
 function TaskStats() {
     const averageCount = use(taskStatsPromise);
-    const maxCount = 8;
-    const minCount = 2;
+    const maxCount = 7;
+    const minCount = 1;
     let taskPercentage = (averageCount - minCount) / (maxCount - minCount) * 100;
     taskPercentage = 100 - taskPercentage;
     taskPercentage = Math.min(100, Math.max(0, taskPercentage));
