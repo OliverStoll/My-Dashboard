@@ -55,13 +55,13 @@ function Moods() {
 }
 
 function Habits() {
-    const habit_stats= use(habitStatsPromise)
+    const habitStats= use(habitStatsPromise) * 100
+    const habitText = habitStats.toFixed(0) + "%";
     const minHabit = 0;
-    const maxHabit = 0.9;
-    let habit_percentage = (habit_stats - minHabit) / (maxHabit - minHabit) * 100;
-    habit_percentage = Math.min(100, Math.max(0, habit_percentage));
-    const habit_text = habit_percentage.toFixed(0) + "%";
-    return [habit_text, habit_percentage];
+    const maxHabit = 90;
+    let habitPercentage = (habitStats - minHabit) / (maxHabit - minHabit) * 100;
+    habitPercentage = Math.min(100, Math.max(0, habitPercentage));
+    return [habitText, habitPercentage];
 }
 
 
