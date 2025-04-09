@@ -27,7 +27,7 @@ function calculateWeightedAverage(weight_entries, days_average, days_comparison,
 }
 
 
-async function getSanitasWeight(days_average=7, days_comparison=10) {
+async function getSanitasWeight(days_average=3, days_comparison=21) {
     const data_ref = `DATA/Gewichtsdaten/Sanitas`;
     const total_days = days_average + days_comparison;
     const weight_str = await getFirebaseEndpoint({data_ref: data_ref, order_by: "%22$key%22", limit_to_last: total_days});

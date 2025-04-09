@@ -15,7 +15,7 @@ const habitStatsPromise = getHabitEntriesStat(14, habitNames);
 const taskStatsPromise = getTaskStats(7);
 
 function BudgetBalance() {
-    const max_balance = 300;
+    const max_balance = 250;
     const balance = use(balancePromise);  // Automatically suspends until resolved
     let balance_rounded = Math.round(balance / 10) * 10;
     const output_str = `${balance_rounded} €`;
@@ -55,23 +55,25 @@ function Moods() {
 }
 
 function Habits() {
-    const habit_stats= use(habitStatsPromise)
+    const habitStats= use(habitStatsPromise) * 100
+    const habitText = habitStats.toFixed(0) + "%";
     const minHabit = 0;
-    const maxHabit = 1;
-    let habit_percentage = (habit_stats - minHabit) / (maxHabit - minHabit) * 100;
-    habit_percentage = Math.min(100, Math.max(0, habit_percentage));
-    const habit_text = habit_percentage.toFixed(0) + "%";
-    return [habit_text, habit_percentage];
+    const maxHabit = 90;
+    let habitPercentage = (habitStats - minHabit) / (maxHabit - minHabit) * 100;
+    habitPercentage = Math.min(100, Math.max(0, habitPercentage));
+    return [habitText, habitPercentage];
 }
 
 
 function TaskStats() {
     const averageCount = use(taskStatsPromise);
-    const maxCount = 8;
-    let task_percentage = 100 - (averageCount / maxCount) * 100;
-    task_percentage = Math.min(100, Math.max(0, task_percentage));
+    const maxCount = 7;
+    const minCount = 1;
+    let taskPercentage = (averageCount - minCount) / (maxCount - minCount) * 100;
+    taskPercentage = 100 - taskPercentage;
+    taskPercentage = Math.min(100, Math.max(0, taskPercentage));
     const task_text = `${averageCount.toFixed(0)}`;
-    return [task_text, task_percentage];
+    return [task_text, taskPercentage];
 }
 
 
@@ -83,24 +85,28 @@ function AllCircularProgressBars() {
     const [taskText, taskPercentage] = TaskStats();
     const avgPercentage = (budgetPercentage + weightPercentage + habitPercentage + taskPercentage) / 4;
     const opacityVal = (1 - (avgPercentage / 100)).toFixed(2);
+    const backgroundOpacity = (0.5 * avgPercentage / 100).toFixed(2);
 
     return (
-        <div style={{opacity: opacityVal}} className="progress-bar-wrapper">
-            <div className="progress-bar-container">
-                <h2>Habits</h2>
-                <DynamicCircularProgressBar percentage={habitPercentage} text={habitText} />
-            </div>
-            <div className="progress-bar-container">
-                <h2>To-Do's</h2>
-                <DynamicCircularProgressBar percentage={taskPercentage} text={taskText} />
-            </div>
-            <div className="progress-bar-container">
-                <h2>Gewicht</h2>
-                <DynamicCircularProgressBar percentage={weightPercentage} text={weightText} />
-            </div>
-            <div className="progress-bar-container">
-                <h2>Konto</h2>
-                <DynamicCircularProgressBar percentage={budgetPercentage} text={budgetText} />
+        <div className="results-wrapper">
+            <div style={{'--final-opacity': backgroundOpacity}} className='background2 fade-in'></div>
+            <div style={{'--final-opacity': opacityVal}} className="progress-bar-wrapper fade-in">
+                <div className="progress-bar-container">
+                    <h2>Habits</h2>
+                    <DynamicCircularProgressBar percentage={habitPercentage} text={habitText} />
+                </div>
+                <div className="progress-bar-container">
+                    <h2>To-Do's</h2>
+                    <DynamicCircularProgressBar percentage={taskPercentage} text={taskText} />
+                </div>
+                <div className="progress-bar-container">
+                    <h2>Gewicht</h2>
+                    <DynamicCircularProgressBar percentage={weightPercentage} text={weightText} />
+                </div>
+                <div className="progress-bar-container">
+                    <h2>Konto</h2>
+                    <DynamicCircularProgressBar percentage={budgetPercentage} text={budgetText} />
+                </div>
             </div>
         </div>
     );
