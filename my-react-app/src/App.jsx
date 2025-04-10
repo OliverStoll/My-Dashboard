@@ -6,21 +6,30 @@ import {getBudgetBakersBalance} from "./data/finances.js";
 import {getSanitasWeight} from "./data/weight.js";
 import {getHabitEntriesStat} from "./data/habits.js";
 import {getTaskStats} from "./data/taskStats.js";
+import {getAvgDailyFocusTime} from "./data/focusTime.js";
+import {max} from "simple-statistics";
 
 
 const balancePromise = getBudgetBakersBalance();
 const weightPromise = getSanitasWeight();
 const habitNames = ["Kardio", "Meditieren", "Tagebuch", "Training", ]
 const habitStatsPromise = getHabitEntriesStat(14, habitNames);
-const taskStatsPromise = getTaskStats(7);
+const taskStatsPromise = getTaskStats(14);
+const focusTimePromise = getAvgDailyFocusTime(14)
+
+
+function calculatePercentageScore(value, min, max, minScore=5) {
+    const rawScore = (value - min) / (max - min) * 100
+    const clampedScore = Math.min(100, Math.max(minScore, rawScore))
+    return clampedScore
+}
 
 function BudgetBalance() {
-    const max_balance = 250;
+    const maxBalance = 250;
+    const minBalance = 0
     const balance = use(balancePromise);  // Automatically suspends until resolved
-    let balance_rounded = Math.round(balance / 10) * 10;
-    const output_str = `${balance_rounded} €`;
-    let balance_percentage = (balance / max_balance) * 100;
-    balance_percentage = Math.min(100, Math.max(0, balance_percentage));
+    const output_str = `${Math.round(balance / 10) * 10} €`;
+    const balance_percentage = calculatePercentageScore(balance, minBalance, maxBalance)
     return [output_str, balance_percentage];
 }
 
@@ -29,9 +38,19 @@ function Weight() {
     const min_trend = -0.5;
     const weight_trend = use(weightPromise);  // Automatically suspends until resolved
     const output_str = weight_trend > 0 ? `+${weight_trend} kg` : `${weight_trend} kg`;
-    let weight_percentage = 100 - ((weight_trend - min_trend) / (max_trend - min_trend) * 100);
-    weight_percentage = Math.min(100, Math.max(0, weight_percentage));
+    const weightScoreNegative = calculatePercentageScore(weight_trend, min_trend, max_trend)
+    let weight_percentage = 100 - weightScoreNegative
     return [output_str, weight_percentage];
+}
+
+function FocusTime() {
+    const minFocusTime = 0
+    const maxFocusTime = 240
+    const avgFocusTime = use(focusTimePromise)
+    const avgFocusHours = avgFocusTime / 60
+    const outputText = `${avgFocusHours.toFixed(1)} h`
+    const focusScore = calculatePercentageScore(avgFocusTime, minFocusTime, maxFocusTime)
+    return [outputText, focusScore]
 }
 
 function Moods() {
@@ -83,7 +102,8 @@ function AllCircularProgressBars() {
     const [weightText, weightPercentage] = Weight();
     const [habitText, habitPercentage] = Habits();
     const [taskText, taskPercentage] = TaskStats();
-    const avgPercentage = (budgetPercentage + weightPercentage + habitPercentage + taskPercentage) / 4;
+    const [focusText, focusPercentage] = FocusTime();
+    const avgPercentage = (budgetPercentage + weightPercentage + habitPercentage + taskPercentage + focusPercentage) / 5;
     const opacityVal = (1 - (avgPercentage / 100)).toFixed(2);
     const backgroundOpacity = (0.5 * avgPercentage / 100).toFixed(2);
 
@@ -93,19 +113,23 @@ function AllCircularProgressBars() {
             <div style={{'--final-opacity': opacityVal}} className="progress-bar-wrapper fade-in">
                 <div className="progress-bar-container">
                     <h2>Habits</h2>
-                    <DynamicCircularProgressBar percentage={habitPercentage} text={habitText} />
+                    <DynamicCircularProgressBar percentage={habitPercentage} text={habitText}/>
+                </div>
+                <div className="progress-bar-container">
+                    <h2>Fokus</h2>
+                    <DynamicCircularProgressBar percentage={focusPercentage} text={focusText}/>
                 </div>
                 <div className="progress-bar-container">
                     <h2>To-Do's</h2>
-                    <DynamicCircularProgressBar percentage={taskPercentage} text={taskText} />
+                    <DynamicCircularProgressBar percentage={taskPercentage} text={taskText}/>
                 </div>
                 <div className="progress-bar-container">
                     <h2>Gewicht</h2>
-                    <DynamicCircularProgressBar percentage={weightPercentage} text={weightText} />
+                    <DynamicCircularProgressBar percentage={weightPercentage} text={weightText}/>
                 </div>
                 <div className="progress-bar-container">
                     <h2>Konto</h2>
-                    <DynamicCircularProgressBar percentage={budgetPercentage} text={budgetText} />
+                    <DynamicCircularProgressBar percentage={budgetPercentage} text={budgetText}/>
                 </div>
             </div>
         </div>
@@ -116,7 +140,7 @@ function AllCircularProgressBars() {
 const App = () => {
     return (
         <div className="App-Wrapper">
-            <div className="background" ></div>
+            <div className="background"></div>
             <React.Suspense>
                 <AllCircularProgressBars />
             </React.Suspense>
