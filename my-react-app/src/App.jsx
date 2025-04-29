@@ -127,10 +127,6 @@ function AllCircularProgressBars() {
                     <h2>Gewicht</h2>
                     <DynamicCircularProgressBar percentage={weightPercentage} text={weightText}/>
                 </div>
-                <div className="progress-bar-container">
-                    <h2>Konto</h2>
-                    <DynamicCircularProgressBar percentage={budgetPercentage} text={budgetText}/>
-                </div>
             </div>
         </div>
     );
