@@ -98,12 +98,12 @@ function TaskStats() {
 
 
 function AllCircularProgressBars() {
-    const [budgetText, budgetPercentage] = BudgetBalance();
+    //const [budgetText, budgetPercentage] = BudgetBalance();
     const [weightText, weightPercentage] = Weight();
     const [habitText, habitPercentage] = Habits();
     const [taskText, taskPercentage] = TaskStats();
     const [focusText, focusPercentage] = FocusTime();
-    const avgPercentage = (budgetPercentage + weightPercentage + habitPercentage + taskPercentage + focusPercentage) / 5;
+    const avgPercentage = (weightPercentage + habitPercentage + taskPercentage + focusPercentage) / 4;
     const opacityVal = (1 - (avgPercentage / 100)).toFixed(2);
     const backgroundOpacity = (0.5 * avgPercentage / 100).toFixed(2);
 
