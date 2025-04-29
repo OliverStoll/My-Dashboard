@@ -14,7 +14,7 @@ const DynamicCircularProgressBar = ({percentage, text }) => {
     text = text || `${percentage}`;
 
     return (
-        <div style={{ width: 220, height: 220 }}>
+        <div >
             <CircularProgressbar
                 value={clampedPercentage}
                 text={`${text}`}

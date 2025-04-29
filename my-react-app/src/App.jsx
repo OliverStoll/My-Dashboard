@@ -105,7 +105,7 @@ function AllCircularProgressBars() {
     const [focusText, focusPercentage] = FocusTime();
     const avgPercentage = (weightPercentage + habitPercentage + taskPercentage + focusPercentage) / 4;
     const opacityVal = (1 - (avgPercentage / 100)).toFixed(2);
-    const backgroundOpacity = (0.5 * avgPercentage / 100).toFixed(2);
+    const backgroundOpacity = (0.15 * avgPercentage / 100).toFixed(2);
 
     return (
         <div className="results-wrapper">

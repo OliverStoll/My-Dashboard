@@ -5,6 +5,10 @@
   text-align: center;
 }
 
+body {
+  min-height: 98vh; /* Ensures body covers the viewport */
+}
+
 /* Background styling to cover the viewport */
 .background {
   position: fixed;
@@ -108,12 +112,26 @@ h2 {
   color: #888;
 }
 
+
+
 .progress-bar-wrapper {
-  display: flex;        /* Enables flexbox */
-  justify-content: center; /* Centers elements horizontally */
-  align-items: center;  /* Centers elements vertically */
-  gap: 80px;            /* Adds spacing between elements */
-  height: 100vh;        /* Full viewport height */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2.5vw;
+  width: 85vw;
+  justify-content: center;
+  align-items: center;
+}
+
+.progress-bar-container {
+  align-items: center;
+  justify-content: center;
+  display: flex;
+  flex-direction: column;
+  width: calc(100px + 10vw);
+  max-width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
 
