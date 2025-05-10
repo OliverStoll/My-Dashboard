@@ -7,7 +7,7 @@ import {getSanitasWeight} from "./data/weight.js";
 import {getHabitEntriesStat} from "./data/habits.js";
 import {getTaskStats} from "./data/taskStats.js";
 import {getAvgDailyFocusTime} from "./data/focusTime.js";
-import {max} from "simple-statistics";
+import {max, sum} from "simple-statistics";
 
 
 const balancePromise = getBudgetBakersBalance();
@@ -99,11 +99,13 @@ function TaskStats() {
 
 function AllCircularProgressBars() {
     //const [budgetText, budgetPercentage] = BudgetBalance();
-    const [weightText, weightPercentage] = Weight();
+    //const [weightText, weightPercentage] = Weight();
     const [habitText, habitPercentage] = Habits();
     const [taskText, taskPercentage] = TaskStats();
     const [focusText, focusPercentage] = FocusTime();
-    const avgPercentage = (weightPercentage + habitPercentage + taskPercentage + focusPercentage) / 4;
+    const percentages = [habitPercentage, taskPercentage, focusPercentage];
+    const sumPercentage =  percentages.reduce((acc, val) => acc + val, 0);
+    const avgPercentage = sumPercentage / percentages.length;
     const opacityVal = (1 - (avgPercentage / 100)).toFixed(2);
     const backgroundOpacity = (0.15 * avgPercentage / 100).toFixed(2);
 
@@ -122,10 +124,6 @@ function AllCircularProgressBars() {
                 <div className="progress-bar-container">
                     <h2>To-Do's</h2>
                     <DynamicCircularProgressBar percentage={taskPercentage} text={taskText}/>
-                </div>
-                <div className="progress-bar-container">
-                    <h2>Gewicht</h2>
-                    <DynamicCircularProgressBar percentage={weightPercentage} text={weightText}/>
                 </div>
             </div>
         </div>
