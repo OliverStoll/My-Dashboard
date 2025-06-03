@@ -61,6 +61,10 @@ async function getHabitEntriesStat(days_offset=14) {
     let totalAvg = [];
     for (const [habitId, habitEntries] of Object.entries(allHabitEntries)) {
         const habitMetadata = AllHabitsMetadata[habitId];
+        if (!habitMetadata) {
+            console.warn(`Habit metadata not found for ID: ${habitId}`);
+            continue;
+        }
         const goalDaysPerWeek = getHabitGoalDaysPerWeek(habitMetadata);
         const todayDate = getCurrentDateString(0);
         let todayIsCompleted = false;
