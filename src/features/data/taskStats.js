@@ -1,4 +1,4 @@
-import {getCurrentDateString, getFirebaseEndpoint} from "./utils";
+import {getCurrentDateString, getFirebaseEndpoint} from "./utils.js";
 
 
 function calculateAverageCount(focusTimes, days_range, day_start=10, day_end=22) {

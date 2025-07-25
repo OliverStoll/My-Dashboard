@@ -1,12 +1,12 @@
 import './App.css';
 import React from 'react';
 import { use } from 'react';
-import DynamicCircularProgressBar from './CircularProgressBar.jsx';
-import {getBudgetBakersBalance} from "./data/finances.js";
-import {getSanitasWeight} from "./data/weight.js";
-import {getHabitEntriesStat} from "./data/habits.js";
-import {getTaskStats} from "./data/taskStats.js";
-import {getAvgDailyFocusTime} from "./data/focusTime.js";
+import DynamicCircularProgressBar from './components/CircularProgressBar.jsx';
+import {getBudgetBakersBalance} from "./features/data/finances.js";
+import {getSanitasWeight} from "./features/data/weight.js";
+import {getHabitEntriesStat} from "./features/data/habits.js";
+import {getTaskStats} from "./features/data/taskStats.js";
+import {getAvgDailyFocusTime} from "./features/data/focusTime.js";
 import {max, sum} from "simple-statistics";
 
 

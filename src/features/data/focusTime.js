@@ -1,4 +1,4 @@
-import {getCurrentDateString, getFirebaseEndpoint} from "./utils";
+import {getCurrentDateString, getFirebaseEndpoint} from "./utils.js";
 
 
 async function getFocusTimes(daysRange = 14) {
