@@ -1,12 +1,12 @@
-import './App.css';
+import './Home.css';
 import React from 'react';
 import { use } from 'react';
-import DynamicCircularProgressBar from './components/CircularProgressBar.jsx';
-import {getBudgetBakersBalance} from "./features/data/finances.js";
-import {getSanitasWeight} from "./features/data/weight.js";
-import {getHabitEntriesStat} from "./features/data/habits.js";
-import {getTaskStats} from "./features/data/taskStats.js";
-import {getAvgDailyFocusTime} from "./features/data/focusTime.js";
+import DynamicCircularProgressBar from '../components/CircularProgressBar.jsx';
+import {getBudgetBakersBalance} from "../features/data/finances.js";
+import {getSanitasWeight} from "../features/data/weight.js";
+import {getHabitEntriesStat} from "../features/data/habits.js";
+import {getTaskStats} from "../features/data/taskStats.js";
+import {getAvgDailyFocusTime} from "../features/data/focusTime.js";
 import {max, sum} from "simple-statistics";
 
 
@@ -131,7 +131,7 @@ function AllCircularProgressBars() {
 }
 
 
-const App = () => {
+const Home = () => {
     return (
         <div className="App-Wrapper">
             <div className="background"></div>
@@ -142,4 +142,7 @@ const App = () => {
     );
 };
 
-export default App;
+export default Home;
+
+
+
