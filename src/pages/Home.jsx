@@ -7,7 +7,7 @@ import {getSanitasWeight} from "../features/data/weight.js";
 import {getHabitEntriesStat} from "../features/data/habits.js";
 import {getTaskStats} from "../features/data/taskStats.js";
 import {getAvgDailyFocusTime} from "../features/data/focusTime.js";
-import {max, sum} from "simple-statistics";
+import { Link } from 'react-router-dom';
 
 
 const balancePromise = getBudgetBakersBalance();
@@ -125,6 +125,9 @@ function AllCircularProgressBars() {
                     <h2>To-Do's</h2>
                     <DynamicCircularProgressBar percentage={taskPercentage} text={taskText}/>
                 </div>
+                <Link to="/popup" >
+                    Token Test
+                </Link>
             </div>
         </div>
     );
